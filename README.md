@@ -26,3 +26,7 @@ a number: the hardware's addresses (on-chip registers, external devices, flash s
 addresses one program knows of the other (they are linked apart; marked in the sources and in
 the `DEFINE` lines), and in the SDC a few second names inside another file's object
 (`DEFINE` lines in `sdc/link/`).
+
+## Flatbed noise mitigation
+The flatbed CCD has a design flaw: It creates 1-pixel line patterns, especially noticeable in 600 dpi scans as moire artifacts and tiny lines. The culprit is a spread spectrum [crystal oscillator](https://www.mouser.com/datasheet/2/137/SG-9001CA_en-1670351.pdf). Spread spectrum creates noise that reaches the analog circuitry. Luckily, spread spectrum can be disabled with the following procedure. Open the flatbed cover and remove the carriage and its shielding on the underside. Locate the oscillator and desolder resistor R30. Place the same resistor on the empty R29 pads and solder it. Now, spread spectrum is disabled and the analog frontend should work cleanly without line artifacts.
+![CCD PCB modification](spread-spectrum-ccd.avif)
